@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giám sát tủ thiết bị</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#172d2a;font:16px/1.5 "DM Sans",system-ui,sans-serif}header{background:#163b34;color:white;padding:18px max(5vw,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px}.mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#daed99;color:#173b34;margin-right:9px;font-weight:800}header strong{white-space:nowrap}main{max-width:1120px;margin:34px auto;padding:0 20px 32px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.055em;margin:4px 0 3px}h2{font-size:20px;letter-spacing:-.035em;margin:0}#status,.muted,small{color:#526760}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 14px}article,section{background:#fff;border:1px solid #d5ddd4;border-radius:16px;padding:20px 24px}article span{font-size:clamp(30px,5vw,49px);font-weight:630;letter-spacing:-.055em}article small{margin-left:6px}.split{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}canvas{display:block;width:100%;height:180px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}button{border:1px solid #a6b7ad;background:white;color:#173b34;border-radius:8px;padding:9px 13px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#18493d;color:white}button:focus-visible,input:focus-visible{outline:3px solid #e1a62c}input{max-width:100%;width:100%;margin:5px 0 12px;border:1px solid #a6b7ad;padding:8px;border-radius:7px}#feedback{min-height:1.4em;font-size:14px}.events{margin-top:14px}ul{padding:0;margin:12px 0 0;list-style:none;max-height:235px;overflow:auto}li{padding:8px 0;border-top:1px solid #e5e9e2}li time{font-family:monospace;color:#62716a;margin-right:14px}#stamp{font:14px monospace}p{margin:8px 0}.buttons{display:flex;gap:5px;flex-wrap:wrap}#alarm{color:#a04621;font-weight:650}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.grid article:last-child{grid-column:span 2}.split{grid-template-columns:1fr}main{margin-top:19px}article,section{padding:16px}header{padding:12px 20px}}
+</style>
+<header><strong><b class="mark">T</b> Trạm nhiệt</strong><span id="stamp">Đang kết nối</span></header>
+<main><h1>Tủ thiết bị 01</h1><div id="status" role="status">Đang tải dữ liệu…</div>
+<div class="grid"><article>Nhiệt độ hiện tại<br><span id="temp">—</span><small>°C</small></article><article>Độ ẩm tương đối<br><span id="hum">—</span><small>% RH</small></article><article>Đầu ra quạt<br><span id="fan">—</span><small id="fanstatus"></small></article></div>
+<div class="split"><section><div class="row"><h2>Lịch sử nhiệt độ</h2><small>°C · 60 mẫu gần nhất</small></div><canvas id="chart" aria-label="Đồ thị nhiệt độ và ngưỡng 35 độ"></canvas><p id="forecast" class="muted"></p><p id="alarm"></p></section>
+<section><h2>Điều khiển quạt</h2><p id="target" class="muted"></p><label for="key">Khóa điều khiển</label><input type="password" id="key" autocomplete="off"><div class="buttons"><button data-mode="auto">Tự động</button><button data-mode="on">Bật</button><button data-mode="off">Tắt</button></div><p id="feedback" role="status"></p><small>Tự động bật từ 35 °C, tắt khi nhiệt độ về 32 °C.</small></section></div>
+<section class="events"><div class="row"><h2>Nhật ký sự kiện</h2><small>Gần nhất trước</small></div><ul id="events"></ul></section></main>
+<script>
+const el=id=>document.getElementById(id);
+const fmt=ts=>new Date(ts*1000).toLocaleTimeString('vi-VN');
+const names={normal:'bình thường',warm:'nóng',humid:'ẩm'};
+let first=true;
+function draw(rows){
+ const c=el('chart'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio;
+ c.width=w*d;c.height=h*d;const g=c.getContext('2d');g.scale(d,d);g.font='12px system-ui';
+ const vals=rows.map(r=>r.temperature), lo=Math.floor(Math.min(28,...vals)-1),hi=Math.ceil(Math.max(36,...vals)+1);
+ const y=v=>12+(hi-v)/(hi-lo)*(h-42),x=t=>40+(t-rows[0].ts)/Math.max(1,rows.at(-1).ts-rows[0].ts)*(w-62);
+ for(const v of [lo,35,hi]){g.fillStyle='#536b60';g.fillText(v,4,y(v)+4);g.beginPath();g.strokeStyle=v===35?'#b76540':'#d7dfd7';g.setLineDash(v===35?[5,4]:[]);g.moveTo(32,y(v));g.lineTo(w-9,y(v));g.stroke()}
+ if(!rows.length)return;g.setLineDash([]);g.strokeStyle='#257561';g.lineWidth=3;g.beginPath();
+ rows.forEach((r,i)=>i?g.lineTo(x(r.ts),y(r.temperature)):g.moveTo(x(r.ts),y(r.temperature)));g.stroke();
+ let last=rows.at(-1);g.beginPath();g.arc(x(last.ts),y(last.temperature),4,0,2*Math.PI);g.fillStyle='#257561';g.fill();
+ g.fillText(fmt(rows[0].ts),32,h-2);if(rows.length>1)g.fillText(fmt(last.ts),w-64,h-2);
+}
+async function update(){
+ try{let r=await fetch('/api/state');if(!r.ok)throw Error();let s=await r.json(),v=s.sample;
+ el('stamp').textContent=fmt(s.now);el('status').textContent=[s.demo?'Mô phỏng hai node':'YoloUNO thực',s.sensor_online?'Cảm biến trực tuyến':'Cảm biến mất tín hiệu','CoreIOT '+({off:'chưa bật',waiting:'đang kết nối',online:'đã kết nối'}[s.cloud])].join('  ·  ');
+ el('temp').textContent=v?v.temperature.toFixed(1):'—';el('hum').textContent=v?v.humidity.toFixed(1):'—';el('fan').textContent=s.fan==null?'—':s.fan?'Bật':'Tắt';
+ el('fanstatus').textContent=s.fan_online?'đã xác nhận':'chưa có tín hiệu mới';el('target').textContent='Đầu ra yêu cầu: '+(s.target?'bật':'tắt');
+ el('forecast').textContent=(v?'TinyML: '+names[v.condition]:'Chờ mẫu đầu tiên')+(v?.predicted!=null?'  ·  Dự báo sau 10 giây: '+v.predicted.toFixed(1)+' °C':'');
+ el('alarm').textContent=s.sensor_online?(s.hot?'Cảnh báo nhiệt độ cao':''):'Chờ dữ liệu cảm biến mới';
+ if(first&&s.demo&&location.hostname==='127.0.0.1')el('key').value='demo';first=false;
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===s.mode));
+ el('events').replaceChildren(...s.events.map(e=>{let li=document.createElement('li'),t=document.createElement('time');t.textContent=fmt(e.ts);li.append(t,e.message);return li}));draw(s.history)
+ }catch{el('status').textContent='Mất kết nối gateway · đang thử lại'}
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=async()=>{try{
+ const r=await fetch('/api/mode',{method:'POST',headers:{'Content-Type':'application/json','X-Node-Key':el('key').value},body:JSON.stringify({mode:b.dataset.mode})});
+ el('feedback').textContent=r.ok?'Gateway đã nhận lệnh.':r.status===403?'Khóa điều khiển chưa đúng.':'Lỗi gửi lệnh.';await update()
+ }catch{el('feedback').textContent='Chưa kết nối được gateway.'}});
+async function poll(){await update();setTimeout(poll,1000)}poll();
+</script></html>

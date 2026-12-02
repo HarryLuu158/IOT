@@ -1,0 +1,13 @@
+PLATFORM: Espressif 32 (8.0.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+ - framework-arduinoespressif32 @ 4.30312.261024 (3.3.12) 
+RAM:   [=         ]  14.9% (used 48704 bytes from 327680 bytes)
+Flash: [========= ]  88.6% (used 1161501 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 14.98 seconds =========================
+PLATFORM: Espressif 32 (8.0.0) > Espressif ESP32-S3-DevKitC-1-N8 (8 MB QD, No PSRAM)
+ - framework-arduinoespressif32 @ 4.30312.261024 (3.3.12) 
+RAM:   [=         ]  14.4% (used 47312 bytes from 327680 bytes)
+Flash: [========= ]  87.3% (used 1144053 bytes from 1310720 bytes)
+========================= [SUCCESS] Took 14.98 seconds =========================
+sensor         SUCCESS   00:00:14.981
+fan            SUCCESS   00:00:14.976
+========================= 2 succeeded in 00:00:29.957 =========================

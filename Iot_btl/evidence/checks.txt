@@ -1,0 +1,12 @@
+test_fallback_and_recovery (tests.test_gateway.Controls.test_fallback_and_recovery) ... ok
+test_hysteresis_and_confirmation (tests.test_gateway.Controls.test_hysteresis_and_confirmation) ... ok
+test_invalid_sample_is_atomic (tests.test_gateway.Controls.test_invalid_sample_is_atomic) ... ok
+test_prediction_and_cloud_payload (tests.test_gateway.Controls.test_prediction_and_cloud_payload) ... ok
+test_restart_and_outbox (tests.test_gateway.Controls.test_restart_and_outbox) ... ok
+test_rpc (tests.test_gateway.Controls.test_rpc) ... ok
+test_training_reproducible (tests.test_gateway.Controls.test_training_reproducible) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK

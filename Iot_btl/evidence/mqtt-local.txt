@@ -1,0 +1,6 @@
+v1/gateway/connect {"device": "Cabinet-Sensor", "type": "Cabinet"}
+v1/gateway/connect {"device": "Cabinet-Fan", "type": "Cabinet"}
+v1/gateway/telemetry {"Cabinet-Sensor": [{"ts": 1794552768683, "values": {"temperature": 36, "humidity": 57, "condition": "warm", "hot": true, "forecastWarning": false}}]}
+v1/gateway/rpc {"device": "Cabinet-Fan", "id": 27, "data": {"accepted": true, "mode": "off"}}
+v1/gateway/telemetry {"Cabinet-Fan": [{"ts": 1794552768687, "values": {"fan": false, "target": false, "mode": "off"}}]}
+PASS local MQTT broker, QoS 1, two child devices, buffered telemetry, remote override and confirmed output.

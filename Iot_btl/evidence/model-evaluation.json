@@ -1,0 +1,26 @@
+{
+  "source": "synthetic seed 261",
+  "samples": 300,
+  "labels": [
+    "normal",
+    "warm",
+    "humid"
+  ],
+  "test_confusion": [
+    [
+      20,
+      0,
+      0
+    ],
+    [
+      2,
+      18,
+      0
+    ],
+    [
+      1,
+      0,
+      19
+    ]
+  ]
+}
