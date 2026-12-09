@@ -29,9 +29,12 @@ String post(const char* path, const String& body) {
 }
 
 #ifdef SENSOR_NODE
-uint8_t crc(const uint8_t* bytes) {
+constexpr uint8_t DHT20_ADDR = 0x38;
+bool dht20Ready = false;
+
+uint8_t crc(const uint8_t* bytes, size_t len) {
   uint8_t value = 0xff;
-  for (int i = 0; i < 2; ++i) {
+  for (size_t i = 0; i < len; ++i) {
     value ^= bytes[i];
     for (int bit = 0; bit < 8; ++bit)
       value = (value & 0x80) ? (value << 1) ^ 0x31 : value << 1;
@@ -39,17 +42,45 @@ uint8_t crc(const uint8_t* bytes) {
   return value;
 }
 
+bool ensureSensorReady() {
+  if (dht20Ready) return true;
+  if (Wire.requestFrom(DHT20_ADDR, size_t(1)) != 1) {
+    Serial.println("DHT20/AHT20 unavailable");
+    return false;
+  }
+  uint8_t status = Wire.read();
+  if ((status & 0x08) == 0) {
+    Wire.beginTransmission(DHT20_ADDR);
+    Wire.write(0xBE); Wire.write(0x08); Wire.write(0x00);  // DHT20/AHT20 calibration init
+    if (Wire.endTransmission() != 0) { Serial.println("DHT20/AHT20 init failed"); return false; }
+    delay(10);
+  }
+  dht20Ready = true;
+  return true;
+}
+
 void sample() {
-  Wire.beginTransmission(0x44);
-  Wire.write(0x24); Wire.write(0x00);  // SHT31 high repeatability, no clock stretching
-  if (Wire.endTransmission() != 0) { Serial.println("SHT31 unavailable"); return; }
-  delay(16);
-  if (Wire.requestFrom(uint8_t(0x44), size_t(6)) != 6) return;
-  uint8_t b[6];
-  for (auto &v : b) v = Wire.read();
-  if (crc(b) != b[2] || crc(b + 3) != b[5]) { Serial.println("SHT31 CRC error"); return; }
-  float t = -45 + 175.0f * ((b[0] << 8) | b[1]) / 65535;
-  float h = 100.0f * ((b[3] << 8) | b[4]) / 65535;
+  if (!ensureSensorReady()) return;
+  Wire.beginTransmission(DHT20_ADDR);
+  Wire.write(0xAC); Wire.write(0x33); Wire.write(0x00);  // DHT20/AHT20 trigger measurement
+  if (Wire.endTransmission() != 0) { Serial.println("DHT20/AHT20 unavailable"); dht20Ready = false; return; }
+  delay(80);
+  uint8_t b[7]{};
+  for (int attempt = 0; attempt < 5; ++attempt) {
+    if (Wire.requestFrom(DHT20_ADDR, size_t(7)) != 7) {
+      Serial.println("DHT20/AHT20 read failed");
+      return;
+    }
+    for (auto &v : b) v = Wire.read();
+    if ((b[0] & 0x80) == 0) break;
+    delay(10);
+  }
+  if ((b[0] & 0x80) != 0) { Serial.println("DHT20/AHT20 busy timeout"); return; }
+  if (crc(b, 6) != b[6]) { Serial.println("DHT20/AHT20 CRC error"); return; }
+  uint32_t rawH = (uint32_t(b[1]) << 12) | (uint32_t(b[2]) << 4) | (b[3] >> 4);
+  uint32_t rawT = (uint32_t(b[3] & 0x0F) << 16) | (uint32_t(b[4]) << 8) | b[5];
+  float h = 100.0f * rawH / 1048576.0f;
+  float t = 200.0f * rawT / 1048576.0f - 50.0f;
   int best = 0;
   float minDistance = INFINITY;
   for (int i = 0; i < 3; ++i) {
@@ -98,6 +129,8 @@ void setupWeb() {
 
 void setup() {
   Serial.begin(115200);
+  delay(800);
+  Serial.println("Booting node, connecting WiFi...");
 #ifdef SENSOR_NODE
   Wire.begin(SENSOR_SDA, SENSOR_SCL);
 #else
@@ -113,8 +146,13 @@ void setup() {
 }
 void loop() {
   static bool wasConnected = false;
+  static uint32_t lastWaitLog = 0;
   bool connected = WiFi.status() == WL_CONNECTED;
   if (connected && !wasConnected) Serial.println(WiFi.localIP());
+  if (!connected && millis() - lastWaitLog >= 5000) {
+    lastWaitLog = millis();
+    Serial.printf("Waiting WiFi (status=%d)...\n", WiFi.status());
+  }
   wasConnected = connected;
 #ifdef SENSOR_NODE
   if (connected && millis() - lastPoll >= 5000) { lastPoll = millis(); sample(); }

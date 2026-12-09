@@ -1,6 +1,6 @@
 # Trạm nhiệt cho tủ thiết bị
 
-Hai YoloUNO phối hợp qua gateway trên PC hoặc Raspberry Pi. Node cảm biến đo nhiệt độ, độ ẩm bằng SHT31 và phân loại từng mẫu bằng TinyML. Gateway lưu lịch sử, dự báo nhiệt độ sau 10 giây và điều khiển node quạt. Dashboard cho thấy lệnh yêu cầu, đầu ra node xác nhận và thời gian xảy ra sự kiện.
+Hai YoloUNO phối hợp qua gateway trên PC hoặc Raspberry Pi. Node cảm biến đo nhiệt độ, độ ẩm bằng DHT20/AHT20 và phân loại từng mẫu bằng TinyML. Gateway lưu lịch sử, dự báo nhiệt độ sau 10 giây và điều khiển node quạt. Dashboard cho thấy lệnh yêu cầu, đầu ra node xác nhận và thời gian xảy ra sự kiện.
 
 ## Chạy ngay trên máy tính
 
@@ -19,7 +19,7 @@ Mở **http://127.0.0.1:8080**. Khóa demo là `demo`. Dữ liệu mới xuất 
 | Thành phần | Số lượng | Kết nối |
 |---|---:|---|
 | YoloUNO ESP32-S3 | 2 | USB cấp nguồn từng board, cùng Wi-Fi 2.4 GHz với gateway |
-| SHT31 breakout I²C | 1 | Node sensor: 3V3 → VCC, GND → GND, GPIO11 → SDA, GPIO12 → SCL, địa chỉ 0x44 |
+| Module DHT20 / AHT20 I²C | 1 | Node sensor: 3V3 → VCC, GND → GND, GPIO11 → SDA, GPIO12 → SCL, địa chỉ 0x38 |
 | Module MOSFET logic 3.3 V, active-high, có bảo vệ tải cảm | 1 | Node fan: GPIO2 → IN, GND chung với module và nguồn quạt |
 | Quạt DC 5 V, nguồn 5 V phù hợp dòng quạt | 1 | Nguồn → cọc nguồn module, quạt → cọc tải theo ký hiệu của module |
 | PC hoặc Raspberry Pi | 1 | Gateway và nơi lưu SQLite |
