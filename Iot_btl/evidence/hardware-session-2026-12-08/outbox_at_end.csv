@@ -1,0 +1,2 @@
+outbox_id,topic,payload
+1,v1/gateway/telemetry,"{""Cabinet-Sensor"": [{""ts"": 1796721134383, ""values"": {""temperature"": 27.26, ""humidity"": 40.2, ""condition"": ""normal"", ""hot"": false, ""forecastWarning"": false, ""forecast10s"": 26.28}}]}"

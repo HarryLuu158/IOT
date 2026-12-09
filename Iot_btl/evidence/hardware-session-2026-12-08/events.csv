@@ -1,0 +1,64 @@
+event_id,ts_unix,time_utc7,event_type,message_vi
+1,1796719191.453,2026-12-08T15:39:51.453+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+2,1796719192.572,2026-12-08T15:39:52.572+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+3,1796719241.894,2026-12-08T15:40:41.894+07:00,mode_on,Chế độ quạt · on
+4,1796719243.688,2026-12-08T15:40:43.687+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+5,1796719246.475,2026-12-08T15:40:46.474+07:00,mode_off,Chế độ quạt · off
+6,1796719247.436,2026-12-08T15:40:47.435+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+7,1796719247.477,2026-12-08T15:40:47.476+07:00,mode_auto,Chế độ quạt · auto
+8,1796719349.375,2026-12-08T15:42:29.374+07:00,mode_on,Chế độ quạt · on
+9,1796719349.659,2026-12-08T15:42:29.658+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+10,1796719361.636,2026-12-08T15:42:41.635+07:00,mode_off,Chế độ quạt · off
+11,1796719361.847,2026-12-08T15:42:41.846+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+12,1796719406.422,2026-12-08T15:43:26.422+07:00,mode_on,Chế độ quạt · on
+13,1796719406.881,2026-12-08T15:43:26.880+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+14,1796719502.742,2026-12-08T15:45:02.742+07:00,mode_off,Chế độ quạt · off
+15,1796719503.068,2026-12-08T15:45:03.068+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+16,1796719609.733,2026-12-08T15:46:49.733+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+17,1796719610.365,2026-12-08T15:46:50.364+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+18,1796719629.165,2026-12-08T15:47:09.165+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+19,1796719629.717,2026-12-08T15:47:09.717+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+20,1796719630.134,2026-12-08T15:47:10.133+07:00,mode_on,Chế độ quạt · on
+21,1796719630.742,2026-12-08T15:47:10.741+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+22,1796719647.396,2026-12-08T15:47:27.395+07:00,mode_off,Chế độ quạt · off
+23,1796719648.672,2026-12-08T15:47:28.671+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+24,1796719648.745,2026-12-08T15:47:28.744+07:00,mode_on,Chế độ quạt · on
+25,1796719650.812,2026-12-08T15:47:30.812+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+26,1796719713.027,2026-12-08T15:48:33.026+07:00,mode_off,Chế độ quạt · off
+27,1796719715.077,2026-12-08T15:48:35.077+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+28,1796719725.357,2026-12-08T15:48:45.357+07:00,mode_auto,Chế độ quạt · auto
+29,1796719849.575,2026-12-08T15:50:49.575+07:00,threshold_high,Nhiệt độ cao · 35.2 °C
+30,1796719850.515,2026-12-08T15:50:50.514+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+31,1796719904.080,2026-12-08T15:51:44.080+07:00,forecast_warning,Dự báo vượt 35 °C trong 10 giây
+32,1796719944.289,2026-12-08T15:52:24.288+07:00,threshold_recovered,Nhiệt độ đã hạ · 31.9 °C
+33,1796719945.375,2026-12-08T15:52:25.374+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+34,1796719974.202,2026-12-08T15:52:54.202+07:00,threshold_high,Nhiệt độ cao · 36.0 °C
+35,1796719975.425,2026-12-08T15:52:55.424+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+36,1796720114.374,2026-12-08T15:55:14.374+07:00,threshold_recovered,Nhiệt độ đã hạ · 31.6 °C
+37,1796720115.747,2026-12-08T15:55:15.746+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+38,1796720257.006,2026-12-08T15:57:37.005+07:00,mode_on,Chế độ quạt · on
+39,1796720257.688,2026-12-08T15:57:37.687+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+40,1796720270.479,2026-12-08T15:57:50.478+07:00,mode_off,Chế độ quạt · off
+41,1796720272.243,2026-12-08T15:57:52.242+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+42,1796720274.106,2026-12-08T15:57:54.105+07:00,mode_auto,Chế độ quạt · auto
+43,1796720389.525,2026-12-08T15:59:49.525+07:00,threshold_high,Nhiệt độ cao · 35.6 °C
+44,1796720391.162,2026-12-08T15:59:51.162+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+45,1796720454.126,2026-12-08T16:00:54.125+07:00,forecast_warning,Dự báo vượt 35 °C trong 10 giây
+46,1796720479.284,2026-12-08T16:01:19.283+07:00,threshold_recovered,Nhiệt độ đã hạ · 31.7 °C
+47,1796720480.920,2026-12-08T16:01:20.920+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+48,1796720498.720,2026-12-08T16:01:38.720+07:00,mode_on,Chế độ quạt · on
+49,1796720499.974,2026-12-08T16:01:39.974+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+50,1796720505.988,2026-12-08T16:01:45.988+07:00,mode_off,Chế độ quạt · off
+51,1796720507.491,2026-12-08T16:01:47.490+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+52,1796720508.573,2026-12-08T16:01:48.572+07:00,mode_auto,Chế độ quạt · auto
+53,1796720542.161,2026-12-08T16:02:22.160+07:00,mode_on,Chế độ quạt · on
+54,1796720543.182,2026-12-08T16:02:23.181+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+55,1796720545.516,2026-12-08T16:02:25.515+07:00,mode_off,Chế độ quạt · off
+56,1796720545.977,2026-12-08T16:02:25.976+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
+57,1796720939.614,2026-12-08T16:08:59.614+07:00,forecast_warning,Dự báo vượt 35 °C trong 10 giây
+58,1796720986.136,2026-12-08T16:09:46.136+07:00,mode_on,Chế độ quạt · on
+59,1796720987.319,2026-12-08T16:09:47.318+07:00,mode_auto,Chế độ quạt · auto
+60,1796721009.559,2026-12-08T16:10:09.558+07:00,threshold_high,Nhiệt độ cao · 36.5 °C
+61,1796721010.177,2026-12-08T16:10:10.176+07:00,fan_confirmed_on,Node xác nhận đầu ra bật
+62,1796721074.377,2026-12-08T16:11:14.376+07:00,threshold_recovered,Nhiệt độ đã hạ · 31.9 °C
+63,1796721075.907,2026-12-08T16:11:15.906+07:00,fan_confirmed_off,Node xác nhận đầu ra tắt
